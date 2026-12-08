@@ -1,0 +1,1003 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1A2B NEON ARENA</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, "Microsoft JhengHei", sans-serif;
+      color: #eafaff;
+      background:
+        radial-gradient(ellipse at top, #102c48 0%, #07111f 48%, #030711 100%);
+    }
+
+    button, input, select { font: inherit; }
+
+    .container {
+      width: min(920px, 92%);
+      margin: 0 auto;
+      padding: 55px 0;
+    }
+
+    header { text-align: center; margin-bottom: 38px; }
+
+    
+.logo {
+  color: #9B7255 !important;
+  font-size: clamp(32px, 6vw, 54px);
+  font-weight: 900;
+  letter-spacing: 5px;
+  text-shadow: none !important;
+}
+
+.subtitle {
+  color: #B49A83 !important;
+  letter-spacing: 4px;
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+
+    .panel {
+      background: rgba(12, 29, 48, .88);
+      border: 1px solid #1b536d;
+      border-radius: 16px;
+      padding: 26px;
+      margin-bottom: 22px;
+      box-shadow: 0 0 28px rgba(0, 190, 255, .08);
+    }
+
+    h2 {
+      color: #54f6ff;
+      font-size: 18px;
+      margin: 0 0 20px;
+    }
+
+    label {
+      display: block;
+      color: #a9c9d9;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 13px;
+      color: white;
+      background: #071625;
+      border: 1px solid #28627c;
+      border-radius: 8px;
+      outline: none;
+      margin-bottom: 17px;
+    }
+
+    input:focus, select:focus { border-color: #54f6ff; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    button {
+      cursor: pointer;
+      border: 0;
+      border-radius: 8px;
+      padding: 13px 18px;
+      font-weight: bold;
+      transition: .2s;
+    }
+
+    button:hover { filter: brightness(1.2); transform: translateY(-1px); }
+
+    .primary {
+      width: 100%;
+      color: #03111b;
+      background: linear-gradient(90deg, #48eaff, #55ffca);
+      box-shadow: 0 0 18px rgba(0, 230, 255, .2);
+    }
+
+    .secondary {
+      color: #54f6ff;
+      background: #102d42;
+      border: 1px solid #28718c;
+    }
+
+    .danger {
+      color: #ffb6bd;
+      background: #401d2a;
+      border: 1px solid #91465a;
+    }
+
+    .room {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 15px;
+      margin-bottom: 12px;
+      background: #091b2b;
+      border: 1px solid #21465c;
+      border-radius: 10px;
+    }
+
+    .room-info { min-width: 0; }
+    .room-name { font-weight: bold; color: #e9fbff; }
+    .muted { color: #8eafc1; font-size: 12px; margin-top: 6px; }
+    .room button { flex-shrink: 0; }
+
+    
+.code-display {
+  font-size: 30px;
+  font-weight: bold;
+  letter-spacing: 8px;
+  color: #594638 !important;
+  text-align: center;
+  padding: 18px;
+  background: #FFF7EE !important;
+  border: 1px dashed #D8B99D !important;
+  border-radius: 14px;
+  margin: 12px 0 16px;
+  box-shadow: 0 4px 12px rgba(130, 98, 70, 0.08);
+}
+
+
+    .player {
+      padding: 13px;
+      background: #091b2b;
+      border: 1px solid #21465c;
+      border-radius: 8px;
+      margin-bottom: 9px;
+    }
+
+    .player.host { border-color: #3cbecb; }
+    .tag { color: #54f6ff; font-size: 12px; margin-left: 8px; }
+
+    .hidden { display: none !important; }
+
+    #message {
+      display: none;
+      padding: 13px;
+      margin-bottom: 18px;
+      border-radius: 8px;
+      color: #ffb9c0;
+      background: #401d2a;
+      border: 1px solid #91465a;
+    }
+
+    .status {
+      color: #72ffca;
+      font-size: 12px;
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    .empty {
+      text-align: center;
+      color: #819fb0;
+      padding: 20px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; gap: 0; }
+      .panel { padding: 19px; }
+      .room { align-items: flex-start; }
+      .room button { padding: 10px; }
+    }
+
+/* ===== 奶油療癒風 NEON ARENA ===== */
+
+body {
+  background: #FFF9F0 !important;
+  color: #594638 !important;
+}
+
+h1, h2, h3 {
+  color: #594638;
+  letter-spacing: 0.5px;
+}
+
+.panel {
+  background: #FFFFFF !important;
+  border: 1px solid #F0E2D3 !important;
+  border-radius: 20px !important;
+  box-shadow: 0 6px 20px rgba(130, 98, 70, 0.08) !important;
+  color: #594638 !important;
+}
+
+input, select {
+  background: #FFFCF8 !important;
+  color: #594638 !important;
+  border: 1px solid #E9D8C7 !important;
+  border-radius: 12px !important;
+  padding: 12px !important;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: #C49A78 !important;
+  box-shadow: 0 0 0 3px rgba(196, 154, 120, 0.15);
+}
+
+button {
+  border-radius: 14px !important;
+  font-weight: 600 !important;
+  transition: 0.2s ease;
+}
+
+
+button,
+button.primary,
+button.danger {
+  background-color: #B88968 !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  border-radius: 14px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 10px rgba(184, 137, 104, 0.18) !important;
+}
+
+
+button.primary:hover {
+  background: #A77757 !important;
+  transform: translateY(-2px);
+}
+
+button.danger {
+  background: #E7A49B !important;
+  color: #FFFFFF !important;
+  border: none !important;
+}
+
+.player {
+  background: #FFF7EE !important;
+  border: 1px solid #F0E2D3 !important;
+  border-radius: 12px !important;
+  color: #594638 !important;
+  padding: 12px !important;
+  margin-bottom: 8px;
+}
+
+.tag {
+  background: #F3D9D2 !important;
+  color: #80584D !important;
+  border-radius: 20px !important;
+  padding: 4px 10px !important;
+}
+
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #FFFCF8;
+}
+
+.history-table th {
+  background: #F3E4D5;
+  color: #76563E;
+  padding: 12px;
+  text-align: left;
+}
+
+.history-table td {
+  padding: 12px;
+  border-bottom: 1px solid #F0E2D3;
+  color: #594638;
+}
+
+.history-table tr:last-child td {
+  border-bottom: none;
+}
+
+.muted {
+  color: #9B8878 !important;
+}
+
+
+/* ===== 公開房間列表：奶油療癒風 ===== */
+
+#publicRooms {
+  background: #FFFCF8 !important;
+  border: 1px solid #F0E2D3 !important;
+  border-radius: 16px !important;
+  padding: 14px !important;
+  color: #594638 !important;
+}
+
+#publicRooms .empty {
+  color: #B49A83 !important;
+  background: #FFF7EE !important;
+  border-radius: 12px;
+  padding: 14px;
+}
+
+
+#publicRooms button,
+#publicRooms button *,
+#publicRooms .room,
+#publicRooms .room *,
+#publicRooms .public-room,
+#publicRooms .public-room * {
+  background: #FFF7EE !important;
+  color: #594638 !important;
+  border: 1px solid #EBDCCB !important;
+  border-radius: 12px !important;
+}
+
+
+#publicRooms button:hover,
+#publicRooms .room:hover,
+#publicRooms .public-room:hover {
+  background: #F5E8D5 !important;
+}
+
+button.secondary {
+  background: #EAD9C8 !important;
+  color: #76563E !important;
+  border: 1px solid #E1CCB8 !important;
+}
+
+
+/* ===== 目前輪到提示文字 ===== */
+
+#turnStatus {
+  font-size: 22px !important;
+  font-weight: 800 !important;
+  color: #594638 !important;
+  line-height: 1.6;
+}
+
+/* ===== 目前輪到誰 ===== */
+
+#gameStatus {
+  font-size: 22px !important;
+  font-weight: 800 !important;
+  color: #594638 !important;
+  line-height: 1.6;
+}
+
+/* ===== 1A2B 遊戲輸入框奶油風 ===== */
+
+#guessInput {
+  width: 100%;
+  max-width: 320px;
+  box-sizing: border-box;
+  background: #FFFCF8 !important;
+  color: #594638 !important;
+  border: 2px solid #E9D8C7 !important;
+  border-radius: 16px !important;
+  padding: 15px !important;
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  letter-spacing: 5px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(130, 98, 70, 0.06);
+}
+
+#guessInput::placeholder {
+  color: #B49A83 !important;
+  font-size: 14px;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+#guessInput:focus {
+  outline: none;
+  border-color: #C49A78 !important;
+  box-shadow: 0 0 0 4px rgba(196, 154, 120, 0.15);
+}
+
+/* ===== 猜測紀錄奶油風 ===== */
+
+#gameHistory {
+  margin-top: 20px;
+  color: #594638 !important;
+  background: #FFFCF8 !important;
+  border: 1px solid #F0E2D3 !important;
+  border-radius: 16px !important;
+  padding: 14px !important;
+  overflow-x: auto;
+}
+
+#gameHistory table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #FFFCF8 !important;
+  color: #594638 !important;
+}
+
+#gameHistory th {
+  background: #F3E4D5 !important;
+  color: #76563E !important;
+  padding: 12px !important;
+  font-weight: 700;
+}
+
+#gameHistory td {
+  background: #FFFCF8 !important;
+  color: #594638 !important;
+  padding: 12px !important;
+  border-bottom: 1px solid #F0E2D3 !important;
+}
+
+#gameHistory tr:last-child td {
+  border-bottom: none !important;
+}
+
+/* =================================
+   奶油療癒風：剩餘區域完整美化
+================================= */
+
+/* 房間資訊與遊戲標題 */
+#roomView h2,
+#gamePanel h2 {
+  color: #76563E !important;
+}
+
+/* 房間類型與玩家人數 */
+#roomTypeLabel,
+#playerCount {
+  color: #9B8878 !important;
+  font-weight: 600 !important;
+  font-size: 15px;
+}
+
+/* 玩家列表 */
+#playerList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+#playerList .player {
+  background: #FFF7EE !important;
+  color: #594638 !important;
+  border: 1px solid #F0E2D3 !important;
+  border-radius: 16px !important;
+  padding: 14px !important;
+  box-shadow: 0 3px 10px rgba(130, 98, 70, 0.05);
+}
+
+/* 玩家列表內文字 */
+#playerList * {
+  color: #594638 !important;
+}
+
+/* 所有按鈕統一奶茶風 */
+button {
+  border-radius: 14px !important;
+  font-weight: 700 !important;
+  transition: all 0.2s ease;
+}
+
+button.primary {
+  background: #B88968 !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  box-shadow: 0 4px 10px rgba(184, 137, 104, 0.18);
+}
+
+button.secondary {
+  background: #EAD9C8 !important;
+  color: #76563E !important;
+  border: 1px solid #E1CCB8 !important;
+}
+
+button.danger {
+  background: #E7A49B !important;
+  color: #FFFFFF !important;
+  border: none !important;
+}
+
+/* 按鈕滑鼠移過效果 */
+button.primary:hover,
+button.secondary:hover,
+button.danger:hover {
+  filter: brightness(0.97);
+  transform: translateY(-1px);
+}
+
+/* 遊戲提示文字 */
+#gameStatus,
+#turnStatus {
+  color: #76563E !important;
+  font-weight: 700 !important;
+}
+
+/* 遊戲區域 */
+#gamePanel {
+  background: #FFFFFF !important;
+  border: 1px solid #F0E2D3 !important;
+  border-radius: 20px !important;
+}
+
+/* 猜測紀錄表格 */
+#gameHistory table {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+#gameHistory tr:nth-child(even) td {
+  background: #FFF7EE !important;
+}
+
+/* 遊戲區域內的輸入框 */
+#gamePanel input {
+  background: #FFFCF8 !important;
+  color: #594638 !important;
+  border: 1px solid #E9D8C7 !important;
+}
+
+/* 遊戲結束或勝利提示 */
+#gamePanel .success,
+#gamePanel .winner {
+  background: #F3E8D9 !important;
+  color: #76563E !important;
+  border-radius: 14px;
+  padding: 12px;
+}
+
+/* 手機版畫面適配 */
+@media (max-width: 600px) {
+  .container {
+    width: 94% !important;
+    padding: 10px !important;
+  }
+
+  .panel {
+    padding: 16px !important;
+    border-radius: 16px !important;
+  }
+
+  #guessInput {
+    max-width: 100%;
+    font-size: 20px !important;
+  }
+
+  #gameHistory {
+    padding: 8px !important;
+  }
+
+  #gameHistory th,
+  #gameHistory td {
+    padding: 9px !important;
+    font-size: 13px;
+  }
+
+  button {
+    max-width: 100%;
+  }
+}
+
+  </style>
+</head>
+
+<body>
+  <main class="container">
+    <header>
+      <div class="logo">1A2B</div>
+      <div class="subtitle">NEON ARENA · MULTIPLAYER</div>
+    </header>
+
+    <div id="message"></div>
+
+    <section id="home">
+      <div class="panel">
+        <h2>PLAYER IDENTITY / 玩家資料</h2>
+        <label for="playerName">玩家名稱</label>
+        <input id="playerName" maxlength="12" placeholder="請輸入你的玩家名稱">
+      </div>
+
+      <div class="panel">
+        <h2>CREATE ROOM / 建立房間</h2>
+
+        <label for="roomType">房間類型</label>
+        <select id="roomType">
+          <option value="public">公開房間（其他玩家可以看到）</option>
+          <option value="private">私人房間（使用代碼加入）</option>
+        </select>
+
+        <label for="maxPlayers">房間人數上限</label>
+        <select id="maxPlayers">
+          <option value="2">2 人</option>
+          <option value="3">3 人</option>
+          <option value="4" selected>4 人</option>
+          <option value="5">5 人</option>
+          <option value="6">6 人</option>
+          <option value="7">7 人</option>
+          <option value="8">8 人</option>
+        </select>
+
+        <button class="primary" id="createBtn">＋ 建立房間</button>
+      </div>
+
+      <div class="panel">
+        <h2>JOIN ROOM / 加入私人房間</h2>
+        <label for="roomCode">房間代碼</label>
+        <input id="roomCode" maxlength="6" placeholder="輸入 6 碼房間代碼">
+        <button class="primary" id="joinBtn">加入房間</button>
+      </div>
+
+      <div class="panel">
+        <h2>PUBLIC ROOMS / 公開房間列表</h2>
+        <div id="publicRooms">
+          <div class="empty">正在載入公開房間...</div>
+        </div>
+        <button class="secondary" id="refreshBtn">重新整理房間列表</button>
+      </div>
+
+      <div class="status" id="connectionStatus">正在連接伺服器...</div>
+    </section>
+
+    <section id="roomView" class="hidden">
+      <div class="panel">
+        <h2>ROOM INFORMATION / 房間資訊</h2>
+        <div id="roomTypeLabel" class="muted"></div>
+        <div class="code-display" id="displayCode">------</div>
+        <button class="secondary" id="copyBtn">複製房間代碼</button>
+        <p class="muted" id="playerCount"></p>
+      </div>
+
+      <div class="panel">
+        <h2>PLAYERS / 房間玩家</h2>
+        <div id="playerList"></div>
+      </div>
+
+      <div class="panel" id="gamePanel">
+        <h2>1A2B GAME / 猜數字遊戲</h2>
+
+        <p class="muted" id="gameStatus">
+          等待房主開始遊戲……
+        </p>
+
+        <button class="primary" id="startGameBtn">
+          開始遊戲
+        </button>
+
+        <div id="guessArea" class="hidden">
+          <p class="muted" id="turnStatus"></p>
+
+          <input
+            id="guessInput"
+            type="text"
+            maxlength="4"
+            placeholder="輸入四位不重複數字"
+          />
+
+          <button class="primary" id="guessBtn">
+            送出猜測
+          </button>
+        </div>
+
+        <div id="gameHistory"></div>
+      </div>
+
+      <div class="panel">
+        <p class="muted">房間已建立，等待其他玩家加入。</p>
+        <button class="danger" id="leaveBtn">離開房間</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io();
+
+    const home = document.getElementById("home");
+    const roomView = document.getElementById("roomView");
+    const message = document.getElementById("message");
+
+    let currentRoom = null;
+
+    function showMessage(text) {
+      message.textContent = text;
+      message.style.display = "block";
+    }
+
+    function hideMessage() {
+      message.style.display = "none";
+    }
+
+    function getPlayerName() {
+      return document.getElementById("playerName").value.trim();
+    }
+
+    function checkName() {
+      if (!getPlayerName()) {
+        showMessage("請先輸入玩家名稱！");
+        return false;
+      }
+      hideMessage();
+      return true;
+    }
+
+    socket.on("connect", () => {
+      document.getElementById("connectionStatus").textContent =
+        "● 伺服器連線成功";
+      socket.emit("get-public-rooms");
+    });
+
+    socket.on("disconnect", () => {
+      document.getElementById("connectionStatus").textContent =
+        "● 伺服器連線中斷，正在重新連線...";
+    });
+
+    document.getElementById("createBtn").addEventListener("click", () => {
+      if (!checkName()) return;
+
+      socket.emit("create-room", {
+        name: getPlayerName(),
+        type: document.getElementById("roomType").value,
+        maxPlayers: Number(document.getElementById("maxPlayers").value)
+      });
+    });
+
+    document.getElementById("joinBtn").addEventListener("click", () => {
+      if (!checkName()) return;
+
+      socket.emit("join-room", {
+        name: getPlayerName(),
+        code: document.getElementById("roomCode").value
+      });
+    });
+    // 開始 1A2B 遊戲
+    document.getElementById("startGameBtn").addEventListener("click", () => {
+      socket.emit("start-game");
+    });
+        // 玩家送出猜測
+    document.getElementById("guessBtn").addEventListener("click", () => {
+      const guess = document.getElementById("guessInput").value.trim();
+
+      if (!/^\d{4}$/.test(guess) || new Set(guess).size !== 4) {
+        alert("請輸入四位不重複的數字！");
+        return;
+      }
+
+      socket.emit("make-guess", {
+        guess: guess
+      });
+
+      document.getElementById("guessInput").value = "";
+    });
+    document.getElementById("refreshBtn").addEventListener("click", () => {
+      socket.emit("get-public-rooms");
+    });
+
+    document.getElementById("leaveBtn").addEventListener("click", () => {
+      socket.emit("leave-room");
+      currentRoom = null;
+      roomView.classList.add("hidden");
+      home.classList.remove("hidden");
+      hideMessage();
+      socket.emit("get-public-rooms");
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      if (!currentRoom) return;
+
+      try {
+        await navigator.clipboard.writeText(currentRoom.code);
+        showMessage("房間代碼已複製！");
+        message.style.background = "#10372e";
+        message.style.color = "#72ffca";
+      } catch (error) {
+        showMessage("無法自動複製，請手動抄下房間代碼。");
+      }
+    });
+
+    socket.on("room-joined", room => {
+      currentRoom = room;
+      hideMessage();
+      home.classList.add("hidden");
+      roomView.classList.remove("hidden");
+      renderRoom(room);
+    });
+
+    socket.on("room-updated", room => {
+      currentRoom = room;
+      renderRoom(room);
+    });
+
+    socket.on("room-error", text => {
+      showMessage(text);
+    });
+
+    socket.on("public-rooms-updated", rooms => {
+      const list = document.getElementById("publicRooms");
+
+      if (!rooms.length) {
+        list.innerHTML = '<div class="empty">目前沒有公開房間，建立一間吧！</div>';
+        return;
+      }
+
+      list.replaceChildren();
+
+      rooms.forEach(room => {
+        const item = document.createElement("div");
+        item.className = "room";
+
+        const info = document.createElement("div");
+        info.className = "room-info";
+
+        const name = document.createElement("div");
+        name.className = "room-name";
+        name.textContent = "房間 " + room.code;
+
+        const details = document.createElement("div");
+        details.className = "muted";
+        details.textContent =
+          room.playerCount + " / " + room.maxPlayers + " 位玩家";
+
+        info.append(name, details);
+
+        const button = document.createElement("button");
+        button.className = "secondary";
+        button.textContent = "加入";
+
+        button.disabled = room.playerCount >= room.maxPlayers;
+        if (button.disabled) button.textContent = "已額滿";
+
+        button.addEventListener("click", () => {
+          if (!checkName()) return;
+
+          socket.emit("join-room", {
+            name: getPlayerName(),
+            code: room.code
+          });
+        });
+
+        item.append(info, button);
+        list.appendChild(item);
+      });
+    });
+
+    
+function renderRoom(room) {
+  document.getElementById("displayCode").textContent = room.code;
+
+  document.getElementById("roomTypeLabel").textContent =
+    room.type === "private" ? "私人房間" : "公開房間";
+
+  document.getElementById("playerCount").textContent =
+    "目前玩家：" + room.playerCount + " / " + room.maxPlayers;
+
+  const list = document.getElementById("playerList");
+  list.replaceChildren();
+
+  room.players.forEach(player => {
+    const item = document.createElement("div");
+    item.className = "player" +
+      (player.id === room.hostId ? " host" : "");
+
+    const playerName = document.createElement("span");
+    playerName.textContent = player.name;
+
+    if (player.id === room.hostId) {
+      const tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent = "HOST / 房主";
+      item.append(playerName, tag);
+    } else {
+      item.appendChild(playerName);
+    }
+
+    list.appendChild(item);
+  });
+
+  // 1A2B 遊戲狀態
+  const game = room.game;
+
+  const status = document.getElementById("gameStatus");
+  const startBtn = document.getElementById("startGameBtn");
+  const guessArea = document.getElementById("guessArea");
+
+  const isHost = room.hostId === socket.id;
+
+  if (!game || !game.started) {
+    guessArea.classList.add("hidden");
+
+    if (game && game.winnerId) {
+      const winner = room.players.find(
+        player => player.id === game.winnerId
+      );
+
+      status.textContent = winner
+        ? "遊戲結束！獲勝者：" + winner.name
+        : "遊戲結束！";
+    } else {
+      status.textContent = "等待房主開始遊戲……";
+    }
+
+    startBtn.classList.toggle("hidden", !isHost);
+    startBtn.disabled = room.playerCount < 2;
+
+    if (room.playerCount < 2 && isHost) {
+      status.textContent = "至少需要 2 位玩家才能開始。";
+    }
+  } else {
+    startBtn.classList.add("hidden");
+    guessArea.classList.remove("hidden");
+
+    const currentPlayer = room.players.find(
+      player => player.id === game.currentTurnPlayerId
+    );
+
+    status.textContent = currentPlayer
+      ? "目前輪到：" + currentPlayer.name
+      : "遊戲進行中";
+
+    document.getElementById("turnStatus").textContent =
+      game.currentTurnPlayerId === socket.id
+        ? "輪到你了！請輸入四位不重複數字。"
+        : "請等待其他玩家猜測。";
+
+    document.getElementById("guessBtn").disabled =
+      game.currentTurnPlayerId !== socket.id;
+  }
+
+  
+    // 顯示猜測紀錄
+    const history = document.getElementById("gameHistory");
+    history.replaceChildren();
+
+    if (game && game.history && game.history.length > 0) {
+      const title = document.createElement("h3");
+      title.textContent = "GUESS HISTORY / 猜測紀錄";
+      history.appendChild(title);
+
+      const table = document.createElement("table");
+      table.className = "history-table";
+
+      const thead = document.createElement("thead");
+      const headerRow = document.createElement("tr");
+
+      ["玩家", "猜測數字", "結果"].forEach(text => {
+        const th = document.createElement("th");
+        th.textContent = text;
+        headerRow.appendChild(th);
+      });
+
+      thead.appendChild(headerRow);
+      table.appendChild(thead);
+
+      const tbody = document.createElement("tbody");
+
+      game.history.forEach((record, index) => {
+        const row = document.createElement("tr");
+
+        const nameCell = document.createElement("td");
+        nameCell.textContent = record.playerName;
+
+        const guessCell = document.createElement("td");
+        guessCell.textContent = record.guess;
+
+        const resultCell = document.createElement("td");
+        resultCell.textContent = record.A + "A " + record.B + "B";
+
+        row.append(nameCell, guessCell, resultCell);
+        tbody.appendChild(row);
+      });
+
+      table.appendChild(tbody);
+      history.appendChild(table);
+    } else {
+      const empty = document.createElement("p");
+      empty.className = "muted";
+      empty.textContent = "尚無猜測紀錄";
+      history.appendChild(empty);
+    }
+  }
+
+  </script>
+</body>
+</html>
