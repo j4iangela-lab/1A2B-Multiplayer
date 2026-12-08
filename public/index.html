@@ -600,6 +600,16 @@ button.danger:hover {
         <input id="playerName" maxlength="12" placeholder="請輸入你的玩家名稱">
       </div>
 
+<div class="panel">
+  <h2>SOLO MODE / 單人模式</h2>
+  <p class="muted">
+    不用等待其他玩家，直接挑戰電腦！
+  </p>
+  <button class="primary" id="soloModeBtn">
+    🤖 開始單人遊戲
+  </button>
+</div>
+
       <div class="panel">
         <h2>CREATE ROOM / 建立房間</h2>
 
@@ -691,6 +701,59 @@ button.danger:hover {
     </section>
   </main>
 
+<!-- 單人遊戲畫面 -->
+<section id="soloView" class="hidden">
+
+  <div class="panel">
+    <h2>SOLO MODE / 單人挑戰</h2>
+
+    <p class="muted">
+      電腦已準備好秘密數字，挑戰看看你幾次能猜中！
+    </p>
+
+    <div id="soloStatus" class="muted">
+      按下開始遊戲，挑戰電腦！
+    </div>
+
+    <button class="primary" id="soloStartBtn">
+      開始新遊戲
+    </button>
+  </div>
+
+  <div class="panel" id="soloGamePanel">
+
+    <h2>GUESS NUMBER / 猜數字</h2>
+
+    <p class="muted">
+      請輸入四位不重複的數字
+    </p>
+
+    <input
+      id="soloGuessInput"
+      type="text"
+      maxlength="4"
+      placeholder="例如：1234"
+      inputmode="numeric"
+    >
+
+    <button class="primary" id="soloGuessBtn">
+      送出猜測
+    </button>
+
+    <div id="soloHistory">
+      <p class="muted">尚無猜測紀錄</p>
+    </div>
+
+  </div>
+
+  <div class="panel">
+    <button class="secondary" id="soloBackBtn">
+      返回遊戲大廳
+    </button>
+  </div>
+
+</section>
+
   <script src="/socket.io/socket.io.js"></script>
   <script>
     const socket = io();
@@ -700,6 +763,135 @@ button.danger:hover {
     const message = document.getElementById("message");
 
     let currentRoom = null;
+
+// ===== 單人模式遊戲資料 =====
+let soloAnswer = "";
+let soloAttempts = 0;
+let soloGameStarted = false;
+
+// 電腦產生四位不重複數字
+function generateSoloAnswer() {
+  const numbers = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
+
+  for (let i = numbers.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [numbers[i], numbers[j]] = [numbers[j], numbers[i]];
+  }
+
+  return numbers.slice(0, 4).join("");
+}
+
+// 計算幾 A 幾 B
+function calculateSoloResult(answer, guess) {
+  let A = 0;
+  let B = 0;
+
+  for (let i = 0; i < 4; i++) {
+    if (answer[i] === guess[i]) {
+      A++;
+    } else if (answer.includes(guess[i])) {
+      B++;
+    }
+  }
+
+  return { A, B };
+}
+
+// 開始單人遊戲
+function startSoloGame() {
+  soloAnswer = generateSoloAnswer();
+  soloAttempts = 0;
+  soloGameStarted = true;
+
+  document.getElementById("soloStatus").textContent =
+    "遊戲開始！電腦已經準備好數字。";
+
+  document.getElementById("soloHistory").innerHTML =
+    '<p class="muted">尚無猜測紀錄</p>';
+
+  document.getElementById("soloGuessInput").value = "";
+  document.getElementById("soloGuessInput").disabled = false;
+  document.getElementById("soloGuessBtn").disabled = false;
+}
+
+// 玩家猜測
+function submitSoloGuess() {
+  if (!soloGameStarted) {
+    alert("請先開始新遊戲！");
+    return;
+  }
+
+  const input = document.getElementById("soloGuessInput");
+  const guess = input.value.trim();
+
+  if (!/^\d{4}$/.test(guess) || new Set(guess).size !== 4) {
+    alert("請輸入四位不重複的數字！");
+    return;
+  }
+
+  soloAttempts++;
+
+  const result = calculateSoloResult(soloAnswer, guess);
+
+  const history = document.getElementById("soloHistory");
+
+  if (soloAttempts === 1) {
+    history.innerHTML = "";
+  }
+
+  const record = document.createElement("p");
+  record.textContent =
+    "第 " + soloAttempts + " 次：" +
+    guess + " → " +
+    result.A + "A " + result.B + "B";
+
+  history.appendChild(record);
+
+  input.value = "";
+
+  if (result.A === 4) {
+    document.getElementById("soloStatus").textContent =
+      "🎉 恭喜獲勝！你總共猜了 " + soloAttempts + " 次！";
+
+    soloGameStarted = false;
+    input.disabled = true;
+    document.getElementById("soloGuessBtn").disabled = true;
+  }
+}
+
+// ===== 單人模式按鈕事件 =====
+
+// 進入單人模式
+document.getElementById("soloModeBtn").addEventListener("click", () => {
+  home.classList.add("hidden");
+  roomView.classList.add("hidden");
+  document.getElementById("soloView").classList.remove("hidden");
+
+  startSoloGame();
+});
+
+// 開始新遊戲
+document.getElementById("soloStartBtn").addEventListener("click", () => {
+  startSoloGame();
+});
+
+// 送出猜測
+document.getElementById("soloGuessBtn").addEventListener("click", () => {
+  submitSoloGuess();
+});
+
+// 按 Enter 也可以送出猜測
+document.getElementById("soloGuessInput").addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    submitSoloGuess();
+  }
+});
+
+// 返回大廳
+document.getElementById("soloBackBtn").addEventListener("click", () => {
+  document.getElementById("soloView").classList.add("hidden");
+  home.classList.remove("hidden");
+});
 
     function showMessage(text) {
       message.textContent = text;
