@@ -763,7 +763,53 @@ button.danger:hover {
     const message = document.getElementById("message");
 
     let currentRoom = null;
+    // 記錄是否已經顯示過本場勝利視窗
+let lastAnnouncedWinnerId = null;
+// ===== 可愛隨機語錄資料庫 =====
 
+const cuteQuotes = {
+
+  win: [
+  "🎉 答對啦！你是不是偷偷看過答案！",
+  "🧠 這顆腦袋也太聰明了吧！",
+  "👑 恭迎 1A2B 猜數字小天才！",
+  "💗 給你一個大大的抱抱，太厲害啦！",
+  "✨ 今天的你根本自帶主角光環！",
+  "😂 電腦：我懷疑你作弊，但我沒有證據！",
+  "🏆 這波操作直接封神！",
+  "🍓 聰明可愛又會猜，根本無敵！",
+  "🌷 你的腦袋是不是偷偷升級了？",
+  "🎀 這麼厲害，請問還有什麼是你不會的？",
+  "🌈 答案被你抓到了，無所遁形！",
+  "💫 這不是運氣，這是實力！",
+  "🥳 啊啊啊！太神啦！恭喜恭喜！",
+  "🍰 這份勝利值得一塊蛋糕！",
+  "😎 猜數字界的傳說就是你！",
+  "💖 請收下本遊戲最高級的讚美！",
+  "🐣 小小數字，大大勝利！",
+  "🔥 這準度真的有點不講道理！",
+  "👏 全場掌聲送給最棒的你！"
+],
+
+  tryAgain: [
+    "沒關係！再試一次就好！💕",
+    "答案正在偷偷等你發現！🔍",
+    "你已經很接近真相了！🌷",
+    "小失誤而已，你可以的！✨",
+    "不要氣餒，下一次會更棒！🍓",
+    "你只是跟答案玩捉迷藏而已！😂",
+    "慢慢來，好答案值得等待！💗"
+  ]
+
+};
+
+// 隨機取得一句語錄
+function getRandomQuote(type) {
+  const quotes = cuteQuotes[type];
+  const randomIndex = Math.floor(Math.random() * quotes.length);
+
+  return quotes[randomIndex];
+}
 // ===== 單人模式遊戲資料 =====
 let soloAnswer = "";
 let soloAttempts = 0;
@@ -840,12 +886,13 @@ function submitSoloGuess() {
   }
 
   const record = document.createElement("p");
-  record.textContent =
-    "第 " + soloAttempts + " 次：" +
-    guess + " → " +
-    result.A + "A " + result.B + "B";
 
-  history.appendChild(record);
+record.textContent =
+  "第 " + soloAttempts + " 次：" +
+  guess + " → " +
+  result.A + "A " + result.B + "B";
+
+history.appendChild(record);
 
   input.value = "";
 
@@ -853,12 +900,17 @@ function submitSoloGuess() {
     document.getElementById("soloStatus").textContent =
       "🎉 恭喜獲勝！你總共猜了 " + soloAttempts + " 次！";
 
+    alert(
+  "🎉 答對啦！！！\n\n" +
+  getRandomQuote("win") +
+  "\n\n快給自己一個大大的愛心！💗"
+);
+
     soloGameStarted = false;
     input.disabled = true;
     document.getElementById("soloGuessBtn").disabled = true;
-  }
 }
-
+}
 // ===== 單人模式按鈕事件 =====
 
 // 進入單人模式
@@ -1090,7 +1142,30 @@ function renderRoom(room) {
 
   // 1A2B 遊戲狀態
   const game = room.game;
+// 多人模式：有人猜中 4A 時跳出恭喜視窗
+if (game && game.started) {
+  lastAnnouncedWinnerId = null;
+}
 
+if (
+  game &&
+  game.winnerId &&
+  lastAnnouncedWinnerId !== game.winnerId
+) {
+  const winner = room.players.find(
+    player => player.id === game.winnerId
+  );
+
+  alert(
+  "🎉 答對啦！！！\n\n" +
+  (winner ? winner.name : "獲勝玩家") +
+  " 太厲害了吧！🏆\n\n" +
+  getRandomQuote("win") +
+  "\n\n快給自己一個大大的愛心！💗"
+);
+
+lastAnnouncedWinnerId = game.winnerId;
+}
   const status = document.getElementById("gameStatus");
   const startBtn = document.getElementById("startGameBtn");
   const guessArea = document.getElementById("guessArea");
